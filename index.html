@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.T.H City</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-style: italic;
+    font-weight: 300;
+    background-color: #111;
+    color: white;
+}
+
+/* Minecraft stil logo */
+.logo {
+    position: fixed;
+    top: 10px;
+    left: 15px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 14px;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 40px 0;
+    font-size: 28px;
+    border-bottom: 1px solid white;
+}
+
+nav {
+    text-align: center;
+    padding: 15px;
+    border-bottom: 1px solid white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: gray;
+}
+
+section {
+    display: none;
+    padding: 40px;
+    margin: 30px;
+    border: 1px solid white;
+    border-radius: 10px;
+}
+
+#anasayfa {
+    display: block;
+}
+
+textarea {
+    width: 100%;
+    max-width: 500px;
+    height: 120px;
+    background: black;
+    color: white;
+    border: 1px solid white;
+    padding: 10px;
+    font-style: italic;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: white;
+    color: black;
+    border: none;
+    cursor: pointer;
+    font-style: italic;
+}
+
+button:hover {
+    background: gray;
+}
+
+/* Arka plan karartma */
+#overlay {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    top: 0;
+    left: 0;
+    z-index: 999;
+}
+
+/* Bildirim kutusu */
+#bildirim {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    background: black;
+    border: 1px solid white;
+    padding: 30px;
+    text-align: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+#bildirim.aktif {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid white;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="logo">M.T.H.)</div>
+
+<audio autoplay loop>
+    <source src="muzik.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+    M.T.H CITY
+</header>
+
+<nav>
+    <a onclick="goster('anasayfa')">Ana Sayfa</a>
+    <a onclick="goster('kadromuz')">Kadromuz</a>
+    <a onclick="goster('destek')">Bize Destek Olun</a>
+</nav>
+
+<section id="anasayfa">
+    <h2>Şehrimize Hoş Geldiniz</h2>
+    <p>Minecraft evreninde kurulmuş güçlü ve vizyoner bir şehir.</p>
+    <img src="sehir-foto.jpg" alt="MTH City" style="width:70%; max-width:700px; border-radius:15px; border:2px solid white;">
+</section>
+
+<section id="kadromuz">
+    <h2>Kadromuz</h2>
+
+    <h3>Yönetim</h3>
+    <p><strong>Miraç ÜNER</strong><br>
+    Cumhurbaşkanı ve Dış Mimar</p>
+
+    <h3>İstihbarat ve Sağlık</h3>
+    <p><strong>Toprak İNTAŞ</strong><br>
+    Milli İstihbarat Teşkilatı Başkanı,<br>
+    Devlet Hastanesi Başhekimi ve İç Mimar</p>
+
+    <h3>Ulaştırma ve Yerel Yönetim</h3>
+    <p><strong>Haktan ÜNER</strong><br>
+    Ulaştırma ve Altyapı Bakanı ve Yıldırım Mahallesi Muhtarı</p>
+</section>
+
+<section id="destek">
+    <h2>Bize Destek Olun</h2>
+    <p>Şehrimiz için yapı fikirlerinizi bizimle paylaşabilirsiniz.</p>
+
+    <!-- Formspree form -->
+    <form id="destekForm" action="https://formspree.io/f/mwvnvjlr" method="POST" onsubmit="mesajGonder(); return false;">
+        <textarea name="message" id="mesaj" placeholder="Yapı fikrinizi buraya yazın..." required></textarea><br>
+        <button type="submit">Gönder</button>
+    </form>
+
+    <p style="margin-top:20px;">
+        İletişim E-posta: miracuner6@gmail.com
+    </p>
+</section>
+
+<!-- Overlay + Bildirim -->
+<div id="overlay"></div>
+
+<div id="bildirim">
+    <p>Mesajınız başarıyla gönderildi.</p>
+    <button onclick="kapat()">Tamam</button>
+</div>
+
+<footer>
+    © 2026 M.T.H City
+</footer>
+
+<script>
+function goster(id) {
+    var bolumler = document.querySelectorAll("section");
+    bolumler.forEach(function(sec) {
+        sec.style.display = "none";
+    });
+    document.getElementById(id).style.display = "block";
+}
+
+function mesajGonder() {
+    var mesaj = document.getElementById("mesaj").value;
+    if (mesaj.trim() !== "") {
+
+        var form = document.getElementById("destekForm");
+        var xhr = new XMLHttpRequest();
+        xhr.open(form.method, form.action, true);
+        xhr.setRequestHeader("Accept", "application/json");
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === XMLHttpRequest.DONE) {
+                document.getElementById("overlay").style.display = "block";
+                var bildirim = document.getElementById("bildirim");
+                bildirim.style.display = "block";
+                setTimeout(function() {
+                    bildirim.classList.add("aktif");
+                }, 10);
+                document.getElementById("mesaj").value = "";
+            }
+        };
+        xhr.send(new FormData(form));
+    } else {
+        alert("Lütfen bir mesaj yazınız.");
+    }
+}
+
+function kapat() {
+    var bildirim = document.getElementById("bildirim");
+    bildirim.classList.remove("aktif");
+    setTimeout(function() {
+        bildirim.style.display = "none";
+        document.getElementById("overlay").style.display = "none";
+    }, 300);
+}
+</script>
+
+</body>
+</html>
